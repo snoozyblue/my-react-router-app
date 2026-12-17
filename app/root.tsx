@@ -2,13 +2,19 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  redirect,
   isRouteErrorResponse,
 } from "react-router";
 import type { Route } from "./+types/root";
 
 import appStylesHref from "./app.css?url";
 
-// existing imports and exports
+import { createEmptyContact } from "./data";
+
+export async function action() {
+  const contact = await createEmptyContact();
+  return redirect(`/contacts/${contact.id}/edit`);
+}
 
 export default function App() {
   return <Outlet />;
